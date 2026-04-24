@@ -1,0 +1,132 @@
+import React from "react";
+import Select, { StylesConfig, SingleValue } from "react-select";
+import { SelectOption } from "@/types";
+import { cn } from "@/utils/cn";
+
+type Props = {
+  label?: string;
+  name: string;
+  value?: string;
+  onChange?:
+    | React.ChangeEventHandler<HTMLSelectElement>
+    | ((value: string) => void);
+  onBlur?: React.FocusEventHandler<HTMLSelectElement> | (() => void);
+  error?: string;
+  className?: string;
+  options: SelectOption[];
+  placeholder?: string;
+  isMulti?: boolean;
+  isDisabled?: boolean;
+  isClearable?: boolean;
+  isSearchable?: boolean;
+};
+
+const FormSelect: React.FC<Props> = ({
+  label,
+  name,
+  value,
+  onChange,
+  onBlur,
+  error,
+  className,
+  options,
+  placeholder = "Select an option...",
+  isMulti = false,
+  isDisabled = false,
+  isClearable = false,
+  isSearchable = true,
+}) => {
+  const selectedOption = value
+    ? options?.find((option) => option?.value === value) || null
+    : null;
+  const handleChange = (
+    selected: SingleValue<SelectOption> | readonly SelectOption[],
+  ) => {
+    if (!onChange) return;
+
+    const singleValue = selected as SingleValue<SelectOption>;
+    const newValue = singleValue?.value || "";
+    const syntheticEvent = {
+      target: {
+        name,
+        value: newValue,
+      },
+      currentTarget: {
+        name,
+        value: newValue,
+      },
+    } as React.ChangeEvent<HTMLSelectElement>;
+
+    (onChange as React.ChangeEventHandler<HTMLSelectElement>)(syntheticEvent);
+  };
+  const handleBlur = () => {
+    if (!onBlur) return;
+
+    const syntheticEvent = {
+      target: { name },
+      currentTarget: { name },
+    } as React.FocusEvent<HTMLSelectElement>;
+
+    (onBlur as React.FocusEventHandler<HTMLSelectElement>)(syntheticEvent);
+  };
+
+  // Custom styles for react-select
+  const customStyles: StylesConfig<SelectOption, false> = {
+    control: (base, state) => ({
+      ...base,
+      borderRadius: "8px",
+      backgroundColor: "#F3F3F5",
+      border: "none",
+      borderColor: error ? "#ef4444" : state.isFocused ? "#d1d5db" : "#d1d5db",
+      boxShadow: state.isFocused ? (error ? "0 0 0 1px #ef4444" : "") : "none",
+      "&:hover": {
+        borderColor: error ? "#ef4444" : "#9ca3af",
+      },
+
+      minHeight: "41px",
+    }),
+    indicatorSeparator: () => ({
+      display: "none",
+    }),
+    placeholder: (base) => ({
+      ...base,
+      color: "#626262",
+    }),
+    singleValue: (base) => ({
+      ...base,
+      color: "#111827",
+    }),
+    menu: (base) => ({
+      ...base,
+      zIndex: 9999,
+    }),
+  };
+
+  return (
+    <div className={className}>
+      {label ? (
+        <label className="block mb-1 text-sm font-medium" htmlFor={name}>
+          {label}
+        </label>
+      ) : null}
+      <Select<SelectOption, false>
+        name={name}
+        value={selectedOption}
+        onChange={handleChange}
+        onBlur={handleBlur}
+        options={options}
+        placeholder={placeholder}
+        isMulti={isMulti as false}
+        isDisabled={isDisabled}
+        isClearable={isClearable}
+        isSearchable={isSearchable}
+        styles={customStyles}
+        className={cn("react-select-container", error && "react-select-error")}
+        classNamePrefix="react-select"
+      />
+      {error ? <p className="text-sm text-red-600 mt-1">{error}</p> : ""}
+    </div>
+  );
+};
+
+export default FormSelect;

@@ -1,0 +1,96 @@
+name: Push Dev Code to Client Repo
+on:
+  workflow_dispatch:
+    inputs:
+      source_branch:
+        description: 'Branch to push from Dev repo'
+        required: true
+        default: 'main'
+      target_branch:
+        description: 'Branch to push to Client repo'
+        required: true
+        default: 'frontend'
+  push:
+    branches:
+      - main  # Auto-sync on push
+permissions:
+  contents: write
+jobs:
+  sync-code:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Dev Repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.inputs.source_branch || github.ref_name }}
+          persist-credentials: false
+          path: dev-repo
+          
+      - name: Setup Git
+        run: |
+          git config --global user.name "tekxai125"
+          git config --global user.email "developer@tekxai.com"
+      
+      - name: Get Latest Commit Message
+        id: commit_msg
+        run: |
+          cd dev-repo
+          COMMIT_MSG=$(git log -1 --pretty=%B)
+          echo "message<<EOF" >> $GITHUB_OUTPUT
+          echo "$COMMIT_MSG" >> $GITHUB_OUTPUT
+          echo "EOF" >> $GITHUB_OUTPUT
+      
+      - name: Checkout Client Repo
+        env:
+          TOKEN: ${{ secrets.CLIENT_REPO_TOKEN }}
+          TARGET_BRANCH: ${{ github.event.inputs.target_branch || 'frontend' }}  # ✅ Changed to 'frontend'
+        run: |
+          # Clone the client repo
+          git clone https://x-access-token:${TOKEN}@github.com/Spectrm-Dev/Spectrm-Dev.git client-repo
+          cd client-repo
+          
+          # Checkout or create target branch
+          git checkout ${TARGET_BRANCH} 2>/dev/null || git checkout -b ${TARGET_BRANCH}
+      
+      - name: Sync Code and Commit
+        env:
+          TARGET_BRANCH: ${{ github.event.inputs.target_branch || 'frontend' }}  # ✅ Changed to 'frontend'
+          COMMIT_MSG: ${{ steps.commit_msg.outputs.message }}
+        run: |
+          cd client-repo
+          
+          # Remove all files except .git and .github (workflows)
+          find . -mindepth 1 -maxdepth 1 \
+            ! -name '.git' \
+            ! -name '.github' \
+            ! -name 'docker-compose.blue-green.yml' \
+            ! -name 'Dockerfile' \
+            -exec rm -rf {} +
+          
+          # Copy all files from dev repo (excluding .git,workflows)
+          rsync -av --exclude='.git' --exclude='.github/workflows' --exclude='Dockerfile' --exclude='docker-compose.blue-green.yml'  ../dev-repo/ ./
+          
+          # Stage all changes
+          git add -A
+          
+          # Check if there are changes to commit
+          if git diff --staged --quiet; then
+            echo "No changes to commit"
+          else
+            # Create a fresh commit with the original message
+            git commit -m "$COMMIT_MSG"
+            echo "✅ Created new commit with message: $COMMIT_MSG"
+          fi
+      
+      - name: Push to Client Repo
+        env:
+          TOKEN: ${{ secrets.CLIENT_REPO_TOKEN }}
+          TARGET_BRANCH: ${{ github.event.inputs.target_branch || 'frontend' }}  # ✅ Changed to 'frontend'
+        run: |
+          cd client-repo
+          
+          # Force push to target branch
+          git push https://x-access-token:${TOKEN}@github.com/Spectrm-Dev/Spectrm-Dev.git HEAD:${TARGET_BRANCH} --force
+          
+          echo "✅ Successfully pushed fresh commit to ${TARGET_BRANCH} as tekxai125!"

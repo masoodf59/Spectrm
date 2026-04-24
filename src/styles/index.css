@@ -1,0 +1,426 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand primary: #1F7BFF */
+  --color-primary: #00a4ff;
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #1f7bff;
+  --color-primary-600: #1a66d6;
+  --color-primary-700: #1552ad;
+  --color-primary-800: #113f85;
+  --color-primary-900: #0e326a;
+  --color-gray-500: #505050;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-dark-gray: #252525;
+
+  --color-content-heading: #1f1f1f;
+  --color-content-body: #626262;
+  --color-content-body-light: #999999;
+
+  --color-icon-primary: #f0e4f2;
+  --color-icon-secondary: #e7f5ef;
+  --color-icon-tertiary: #fbf5e5;
+  --color-icon-quaternary: #00a4ff1a;
+  --color-icon-quinary: #ff611d1a;
+  --color-icon-senary: #9820a71a;
+  --color-icon-septenary: #ff19861a;
+
+  --color-border-primary: #e9f5fe;
+
+  --color-parent-primary: #9820a7;
+  --color-parent-primary-50: #f5e6f9;
+  --color-parent-primary-100: #e1bff1;
+  --color-parent-primary-200: #d29fe8;
+  --color-parent-primary-300: #c380df;
+  --color-parent-primary-400: #b461d6;
+  --color-parent-primary-500: #9820a7;
+  --color-parent-primary-600: #801c8f;
+  --color-parent-primary-700: #681877;
+  --color-parent-primary-800: #50145f;
+  --color-parent-primary-900: #381047;
+
+  --color-therapist-primary: #00a687;
+  --color-therapist-primary: #00a687;
+
+  --color-accent-mint: #dbf7f3;
+  /* #DBF7F3 */
+  --color-accent-sand: #f8e6d1;
+  /* #F8E6D1 */
+
+  /* Surfaces and layout tokens */
+  --color-yellow: #ffcc23;
+  --color-orange: #ff611d;
+  --color-orange-500: #ff611d;
+  --color-blue: #00a4ff;
+  --color-blue-500: #00a4ff;
+  --color-red: #ff0004;
+  --color-red-500: #ff1986;
+  --color-pink: #de1567;
+  --color-green: #067647;
+  --color-green-500: #00a687;
+  --color-bg: #ffffff;
+  --color-bg-light: #fafafa;
+  --color-muted: #f8fafc;
+  --color-foreground: #070814;
+  --color-border: #e5e7eb;
+  --color-sidebar: #0f172a;
+  --color-topbar: #ffffff;
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(90deg, #010915, #1f7bff);
+  --gradient-brand-cashier: linear-gradient(200deg, #04041c, #09094e, #0f0f5f);
+
+  --spacing-sidebar: 17.3rem;
+  --spacing-topbar: 3.3rem;
+
+  /* Fonts */
+  --font-body:
+    "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans",
+    "Apple Color Emoji", "Segoe UI Emoji";
+  --font-heading: "SF Pro Display", sans-serif;
+  --font-sans: var(--font-body);
+}
+
+html {
+  font-size: 16px;
+}
+
+@media (max-width: 1200px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  html {
+    font-size: 13px;
+  }
+}
+
+body {
+  color: var(--color-gray-900);
+  background-color: var(--color-gray-50);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.bg-image {
+  background-image: url("../assets/images/everyrolebg.svg");
+  width: 100%;
+  height: auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  padding: 15px;
+}
+.bg-hero-image {
+  background-image: url("../assets/images/background-image.svg");
+  width: 100%;
+  height: auto;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+}
+
+@keyframes spin360 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loader-spin-180 {
+  animation: spin360 1s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+
+.box_shadow_primary {
+  box-shadow: 0px 0px 10px 0px #00000005;
+}
+
+.animate-slide-in {
+  animation: slide-in 0.3s ease-out;
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #e5e7eb 25%, #f3f4f6 50%, #e5e7eb 75%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Button sweep animations */
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.btn-sweep {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-primary);
+  transition: background-color 0.3s ease;
+}
+
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-sweep:hover::before {
+  transform: translateX(100%);
+}
+
+.btn-sweep-black {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-gray-900);
+  transition: background-color 0.3s ease;
+}
+
+.btn-sweep-black::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.btn-sweep-black:hover::before {
+  transform: translateX(100%);
+}
+
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+
+/* FullCalendar Styles */
+.fc {
+  font-family: var(--font-body);
+}
+
+.fc-theme-standard td,
+.fc-theme-standard th {
+  border-color: #e5e7eb;
+}
+
+.fc-theme-standard .fc-scrollgrid {
+  border-color: #e5e7eb;
+}
+
+.fc-daygrid-day-frame {
+  min-height: 100px;
+}
+
+.fc-daygrid-day-number {
+  padding: 8px;
+  font-weight: 500;
+  color: #374151;
+}
+
+.fc-col-header-cell {
+  padding: 12px 8px;
+  font-weight: 600;
+  color: #374151;
+  background-color: #f9fafb;
+}
+
+.fc-day-today {
+  background-color: #eff6ff !important;
+}
+
+.fc-day-today .fc-daygrid-day-number {
+  background-color: #3b82f6;
+  color: white;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 4px;
+}
+
+.fc-event {
+  border: none !important;
+  padding: 2px 4px;
+  margin: 2px 0;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.fc-event:hover {
+  opacity: 0.9;
+}
+
+.fc-daygrid-event {
+  margin: 1px 0;
+}
+
+.fc-timegrid-slot {
+  height: 2.5em;
+}
+
+.fc-timegrid-slot-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  padding: 4px 8px;
+}
+
+.fc-timegrid-col {
+  border-color: #e5e7eb;
+}
+
+.fc-timegrid-event {
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+.fc-button {
+  border: none !important;
+  background-color: transparent !important;
+  color: #374151 !important;
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+}
+
+.fc-button:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.fc-button-active {
+  background-color: white !important;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05) !important;
+}
+
+.fc-popover {
+  border-radius: 8px;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+}
+
+.fc-popover-header {
+  padding: 12px;
+  background-color: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.fc-more-link {
+  color: #3b82f6;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.fc-more-link:hover {
+  background-color: #eff6ff;
+}
+
+.pagination-btn {
+  @apply w-10 h-10 flex items-center justify-center rounded-full 
+         text-[#2196F3] text-sm font-medium
+         transition-all duration-200
+         focus:outline-none;
+}
+
+/* Hover */
+.pagination-btn:hover:not(.pagination-active):not(.pagination-disabled) {
+  @apply bg-blue-100;
+}
+
+/* Focus */
+.pagination-btn:focus-visible:not(.pagination-active) {
+  @apply ring-2 ring-blue-300;
+}
+
+/* Active */
+.pagination-active {
+  @apply bg-[#2196F3] text-white;
+}
+
+/* Disabled */
+.pagination-disabled {
+  @apply text-gray-400 cursor-not-allowed;
+}
+
+@media (max-width: 768px) {
+  .fc-daygrid-day-frame {
+    min-height: 60px;
+  }
+
+  .fc-event {
+    font-size: 0.7rem;
+    padding: 1px 2px;
+  }
+
+  .fc-timegrid-slot {
+    height: 2em;
+  }
+}
